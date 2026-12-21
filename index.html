@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Payment Fee Hub - PayPal G&amp;S, Stripe, Wise &amp; Payoneer Calculator</title>
+  <meta name="description" content="Calculate PayPal Goods & Services fees, Stripe charges, Wise transfers, and Payoneer payouts across 12 currencies with side-by-side comparison.">
+  <meta property="og:title" content="Payment Fee Hub - Payment Fee Calculator &amp; Comparison">
+  <meta property="og:description" content="Estimate forward and reverse fees for PayPal G&amp;S, Stripe, Wise, and Payoneer in one clean hub.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
       --bg-top: #e8f1fb;
@@ -37,20 +42,35 @@
     .hero {
       background: linear-gradient(135deg, var(--brand-dark), var(--brand));
       color: #fff;
-      padding: 26px 22px;
+      padding: 24px 22px;
       border-radius: 16px;
       box-shadow: 0 12px 30px rgba(0, 69, 124, 0.16);
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: left;
+      flex-wrap: wrap;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.01em; }
-    .hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 0.96rem; }
+    .site-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 1.68rem; letter-spacing: -0.01em; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 0.95rem; }
 
     nav.top-nav, footer a {
       color: var(--brand);
       text-decoration: none;
       font-weight: 600;
     }
-    nav.top-nav:visited, nav.top-nav a:visited, footer a:visited { color: var(--brand); }
+    nav.top-nav a:visited, footer a:visited { color: var(--brand); }
     nav.top-nav a:hover, footer a:hover { text-decoration: underline; }
     nav.top-nav {
       text-align: center;
@@ -82,6 +102,10 @@
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
+    }
+    .tab-btn:focus-visible, .btn:focus-visible, .preset-btn:focus-visible {
+      outline: 3px solid rgba(0, 112, 186, 0.35);
+      outline-offset: 2px;
     }
     .tab-btn.active {
       background: var(--brand);
@@ -148,8 +172,8 @@
       display: flex;
       margin-bottom: 12px;
     }
-    .bar-net { background: var(--ok); }
-    .bar-fee { background: var(--warn); }
+    .bar-net { background: var(--ok); transition: width 0.2s ease; }
+    .bar-fee { background: var(--warn); transition: width 0.2s ease; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn {
       border: none;
@@ -163,7 +187,8 @@
     .btn-ghost { background: #e2e8f0; color: var(--ink); }
     .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
     th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
     .best-badge {
@@ -173,6 +198,13 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
+    }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
     }
     .history-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
     .history-list li {
@@ -196,6 +228,7 @@
       color: var(--muted);
     }
     @media (max-width: 700px) {
+      .hero { text-align: center; flex-direction: column; }
       .tabs { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .metrics { grid-template-columns: 1fr; }
     }
@@ -204,11 +237,14 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <h1>Payment Fee Hub</h1>
-      <p>Estimate PayPal Goods &amp; Services, Stripe, Wise &amp; Payoneer fees — plus compare payouts side by side.</p>
+      <img src="logo.png" alt="Payment Fee Hub logo" class="site-logo">
+      <div>
+        <h1>Payment Fee Hub</h1>
+        <p>Estimate PayPal Goods &amp; Services, Stripe, Wise &amp; Payoneer fees — plus compare payouts side by side.</p>
+      </div>
     </header>
 
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Primary Navigation">
       <a href="index.html">Calculator</a> |
       <a href="about.html">About</a> |
       <a href="contact.html">Contact</a> |
@@ -217,11 +253,11 @@
     </nav>
 
     <main class="card">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-provider="paypal" onclick="setProvider('paypal')">PayPal (G&amp;S)</button>
-        <button class="tab-btn" data-provider="stripe" onclick="setProvider('stripe')">Stripe</button>
-        <button class="tab-btn" data-provider="wise" onclick="setProvider('wise')">Wise</button>
-        <button class="tab-btn" data-provider="payoneer" onclick="setProvider('payoneer')">Payoneer</button>
+      <div class="tabs" role="tablist" aria-label="Payment Providers">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-provider="paypal" onclick="setProvider('paypal')">PayPal (G&amp;S)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-provider="stripe" onclick="setProvider('stripe')">Stripe</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-provider="wise" onclick="setProvider('wise')">Wise</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-provider="payoneer" onclick="setProvider('payoneer')">Payoneer</button>
       </div>
 
       <div class="grid-2">
@@ -282,28 +318,33 @@
           <button class="btn btn-ghost" onclick="saveHistory()">Save to History</button>
           <span id="copyStatus" class="note" style="margin:0;"></span>
         </div>
-        <p id="providerNote" class="note">Estimates only — actual PayPal Goods &amp; Services rates vary by country, account type, and FX conversion.</p>
+        <p id="providerNote" class="note">Estimates only — actual PayPal Goods &amp; Services fees vary by country, account tier, and FX.</p>
       </div>
     </main>
 
     <section class="card">
-      <h2>Side-by-Side Payout Comparison (Forward Estimate)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Provider</th>
-            <th>Default Rate</th>
-            <th>Est. Fee</th>
-            <th>Est. Net</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="compareBody"></tbody>
-      </table>
+      <h2 id="compareHeading">Side-by-Side Payout Comparison (Forward Estimate)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Default Rate</th>
+              <th>Est. Fee</th>
+              <th>Gross / Net</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card">
-      <h2>Recent Calculations (Saved Locally)</h2>
+      <div class="history-head">
+        <h2 style="margin:0;">Recent Calculations (Saved Locally)</h2>
+        <button class="btn btn-ghost" type="button" onclick="clearHistory()">Clear</button>
+      </div>
       <ul id="historyList" class="history-list">
         <li><span class="note">No saved calculations yet.</span></li>
       </ul>
@@ -346,23 +387,23 @@
 
     const PRESETS = {
       paypal: [
-        { name: 'US Domestic', rate: 2.99, fixed: 0.49 },
-        { name: 'US Intl (+1.5%)', rate: 4.49, fixed: 0.49 },
-        { name: 'UK Domestic', rate: 2.90, fixed: 0.30 },
-        { name: 'Invoice / Card', rate: 3.49, fixed: 0.49 }
+        { name: 'US Domestic', rate: 2.99, fixedMul: 1.0 },
+        { name: 'US Intl (+1.5%)', rate: 4.49, fixedMul: 1.0 },
+        { name: 'UK Domestic', rate: 2.90, fixedMul: 0.61 },
+        { name: 'Invoice / Card', rate: 3.49, fixedMul: 1.0 }
       ],
       stripe: [
-        { name: 'US Cards', rate: 2.90, fixed: 0.30 },
-        { name: 'Intl Cards', rate: 3.90, fixed: 0.30 },
-        { name: 'UK Cards', rate: 1.50, fixed: 0.20 }
+        { name: 'US Cards', rate: 2.90, fixedMul: 0.61 },
+        { name: 'Intl Cards', rate: 3.90, fixedMul: 0.61 },
+        { name: 'UK Cards', rate: 1.50, fixedMul: 0.41 }
       ],
       wise: [
-        { name: 'Low Corridor', rate: 0.55, fixed: 0.60 },
-        { name: 'Standard FX', rate: 1.10, fixed: 1.20 }
+        { name: 'Low Corridor', rate: 0.55, fixedMul: 1.20 },
+        { name: 'Standard FX', rate: 1.10, fixedMul: 2.45 }
       ],
       payoneer: [
-        { name: 'Standard Receive', rate: 2.00, fixed: 0.00 },
-        { name: 'High Volume', rate: 1.00, fixed: 0.00 }
+        { name: 'Standard Receive', rate: 2.00, fixedMul: 0.00 },
+        { name: 'High Volume', rate: 1.00, fixedMul: 0.00 }
       ]
     };
 
@@ -382,7 +423,9 @@
     function setProvider(provider) {
       currentProvider = provider;
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.provider === provider);
+        const active = btn.dataset.provider === provider;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       const meta = getCurrencyMeta();
       const cfg = DEFAULTS[provider];
@@ -403,6 +446,7 @@
     function renderPresets() {
       const wrap = document.getElementById('presets');
       wrap.innerHTML = '';
+      const meta = getCurrencyMeta();
       (PRESETS[currentProvider] || []).forEach(p => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -410,7 +454,7 @@
         b.textContent = p.name;
         b.onclick = () => {
           document.getElementById('rate').value = p.rate;
-          document.getElementById('fixedFee').value = p.fixed;
+          document.getElementById('fixedFee').value = (meta.baseFixed * p.fixedMul).toFixed(2);
           calculateAll();
         };
         wrap.appendChild(b);
@@ -426,12 +470,11 @@
         const fee = amt > 0 ? gross * r + f : 0;
         const net = Math.max(gross - fee, 0);
         return { gross, fee, net };
-      } else {
-        const gross = amt > 0 ? (amt + f) / (1 - r) : 0;
-        const fee = Math.max(gross - amt, 0);
-        const net = amt;
-        return { gross, fee, net };
       }
+      const gross = amt > 0 ? (amt + f) / (1 - r) : 0;
+      const fee = Math.max(gross - amt, 0);
+      const net = amt;
+      return { gross, fee, net };
     }
 
     function calculateAll() {
@@ -446,41 +489,78 @@
       document.getElementById('outFee').textContent   = meta.sym + res.fee.toFixed(2);
       document.getElementById('outNet').textContent   = meta.sym + res.net.toFixed(2);
 
-      const total = res.gross > 0 ? res.gross : 1;
-      const netPct = Math.min(Math.max((res.net / total) * 100, 0), 100);
-      const feePct = Math.max(100 - netPct, 0);
-      document.getElementById('barNet').style.width = netPct.toFixed(1) + '%';
-      document.getElementById('barFee').style.width = feePct.toFixed(1) + '%';
+      if (amount <= 0) {
+        document.getElementById('barNet').style.width = '0%';
+        document.getElementById('barFee').style.width = '0%';
+      } else {
+        const total = res.gross > 0 ? res.gross : 1;
+        const netPct = Math.min(Math.max((res.net / total) * 100, 0), 100);
+        const feePct = Math.max(100 - netPct, 0);
+        document.getElementById('barNet').style.width = netPct.toFixed(1) + '%';
+        document.getElementById('barFee').style.width = feePct.toFixed(1) + '%';
+      }
 
       lastSummary = `${DEFAULTS[currentProvider].label} (${meta.code}) | Gross: ${meta.sym}${res.gross.toFixed(2)} | Fee: ${meta.sym}${res.fee.toFixed(2)} | Net: ${meta.sym}${res.net.toFixed(2)}`;
-      renderComparison(amount, meta);
+      renderComparison(amount, meta, mode);
     }
 
-    function renderComparison(amount, meta) {
+    function renderComparison(amount, meta, mode) {
+      const heading = document.getElementById('compareHeading');
+      heading.textContent = mode === 'reverse'
+        ? 'Side-by-Side Invoice Comparison (Reverse Estimate)'
+        : 'Side-by-Side Payout Comparison (Forward Estimate)';
+
       const rows = Object.entries(DEFAULTS).map(([key, cfg]) => {
         const fixed = meta.baseFixed * cfg.fixedMul;
-        const r = calcMode(amount, cfg.rate, fixed, 'forward');
+        const r = calcMode(amount, cfg.rate, fixed, mode);
         return { key, label: cfg.label, rate: cfg.rate, fixed, ...r };
       });
-      const maxNet = Math.max(...rows.map(x => x.net));
+      const bestVal = mode === 'reverse'
+        ? Math.min(...rows.map(x => x.gross))
+        : Math.max(...rows.map(x => x.net));
+
       const tbody = document.getElementById('compareBody');
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.label}</strong></td>
-          <td>${r.rate.toFixed(2)}% + ${meta.sym}${r.fixed.toFixed(2)}</td>
-          <td>${meta.sym}${r.fee.toFixed(2)}</td>
-          <td><strong>${meta.sym}${r.net.toFixed(2)}</strong></td>
-          <td>${amount > 0 && r.net === maxNet ? '<span class="best-badge">Highest Net</span>' : '—'}</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = rows.map(r => {
+        const mainVal = mode === 'reverse' ? meta.sym + r.gross.toFixed(2) : meta.sym + r.net.toFixed(2);
+        const isBest = amount > 0 && (mode === 'reverse' ? r.gross === bestVal : r.net === bestVal);
+        const badge = isBest
+          ? `<span class="best-badge">${mode === 'reverse' ? 'Lowest Invoice' : 'Highest Net'}</span>`
+          : '—';
+        return `
+          <tr>
+            <td><strong>${r.label}</strong></td>
+            <td>${r.rate.toFixed(2)}% + ${meta.sym}${r.fixed.toFixed(2)}</td>
+            <td>${meta.sym}${r.fee.toFixed(2)}</td>
+            <td><strong>${mainVal}</strong></td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function copyBreakdown() {
       if (!lastSummary) return;
-      navigator.clipboard?.writeText(lastSummary);
       const el = document.getElementById('copyStatus');
-      el.textContent = 'Copied!';
-      setTimeout(() => el.textContent = '', 1800);
+      const showCopied = () => {
+        el.textContent = 'Copied!';
+        setTimeout(() => { el.textContent = ''; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(lastSummary).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        const ta = document.createElement('textarea');
+        ta.value = lastSummary;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      }
     }
 
     function saveHistory() {
@@ -489,6 +569,11 @@
       const list = JSON.parse(localStorage.getItem(key) || '[]');
       list.unshift({ text: lastSummary, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
       localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
+      renderHistory();
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('pfh_history_v1');
       renderHistory();
     }
 
