@@ -1,41 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - PayPal Goods & Services Fee Calculator</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; background: #f8fafc; }
-        header { background: #0070ba; color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
-        nav { margin-bottom: 20px; text-align: center; }
-        nav a { color: #0070ba; text-decoration: none; font-weight: bold; margin: 0 8px; }
-        .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; }
-        h2 { color: #00457c; }
-        footer { margin-top: 30px; text-align: center; font-size: 0.85rem; color: #64748b; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Payment Fee Hub</title>
+  <style>
+    :root {
+      --bg-top: #e8f1fb;
+      --bg-bottom: #f5f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ef;
+      --brand: #0070ba;
+      --brand-dark: #00457c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 112, 186, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(14, 165, 233, 0.12), transparent 34%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #eef2f7 100%);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 44px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 26px 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 69, 124, 0.16);
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    .hero p { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: 0.96rem; }
+
+    nav.top-nav, footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.top-nav a:visited, footer a:visited { color: var(--brand); }
+    nav.top-nav a:hover, footer a:hover { text-decoration: underline; }
+    nav.top-nav {
+      text-align: center;
+      margin: 16px 0 20px;
+      font-size: 0.94rem;
+    }
+    nav.top-nav a { margin: 0 8px; display: inline-block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    h2 { margin: 22px 0 8px; font-size: 1.15rem; color: var(--brand-dark); }
+    h2:first-child { margin-top: 0; }
+    p { margin: 0 0 12px; color: var(--ink); }
+    a.mail { color: var(--brand); font-weight: 600; text-decoration: none; }
+    a.mail:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Privacy Policy</h1>
-        <p>Last updated: December 2026</p>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 2026</p>
     </header>
-    <nav>
-        <a href="index.html">Calculator</a> |
+
+    <nav class="top-nav">
+      <a href="index.html">Calculator</a> |
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms</a>
+    </nav>
+
+    <main class="card">
+      <h2>Data &amp; Calculations</h2>
+      <p>All fee calculations run locally inside your web browser. Payment Fee Hub does not collect, transmit, store, or sell your personal financial inputs. Saved recent calculations remain only in your device's local browser storage (<code>localStorage</code>) and can be cleared anytime from your browser settings.</p>
+
+      <h2>Cookies &amp; Advertising</h2>
+      <p>Third-party vendors, including Google AdSense, may use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+
+      <h2>Third-Party Links</h2>
+      <p>This site may occasionally link to external websites or payment processor documentation. We are not responsible for the privacy practices or content of external websites.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy can be sent to <a class="mail" href="mailto:paymentfeehub@gmail.com">paymentfeehub@gmail.com</a>.</p>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Payment Fee Hub</p>
+      <p>
         <a href="about.html">About</a> |
         <a href="contact.html">Contact</a> |
         <a href="privacy-policy.html">Privacy Policy</a> |
         <a href="terms.html">Terms</a>
-    </nav>
-    <div class="card">
-        <h2>Data & Calculations</h2>
-        <p>All fee calculations run locally in your browser. We do not collect, store, or sell personal financial inputs.</p>
-        <h2>Cookies & Advertising</h2>
-        <p>Third-party vendors, including Google AdSense, may use cookies to serve ads based on prior visits to this or other websites.</p>
-        <h2>Contact</h2>
-        <p>Questions about this policy can be sent to support@zeeshanrajpoot75.com.</p>
-    </div>
-    <footer>
-        <p>&copy; 2026 PayPal Goods & Services Fee Calculator</p>
+      </p>
     </footer>
+  </div>
 </body>
 </html>
