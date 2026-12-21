@@ -245,6 +245,28 @@
     .faq-item { margin-bottom: 12px; }
     .faq-item strong { display: block; margin-bottom: 2px; }
 
+    .optin-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .optin-row input[type="email"] {
+      flex: 1 1 240px;
+    }
+    .optin-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .optin-consent input[type="checkbox"] {
+      width: auto;
+      margin-top: 3px;
+    }
+
     footer {
       text-align: center;
       margin-top: 28px;
@@ -396,6 +418,27 @@
       </ul>
     </section>
 
+    <section class="card" id="email-optin">
+      <h2>Get Fee Breakdown &amp; Rate Alerts (Optional)</h2>
+      <p class="note" style="margin-top:0; margin-bottom:12px;">
+        Free to use without signing up. Leave your email only if you want periodic PayPal, Stripe, Wise, or Payoneer rate notes.
+      </p>
+
+      <form id="optinForm" action="https://formspree.io/f/mrpkydza" method="POST" class="optin-row">
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">
+        <input type="hidden" name="source" value="Payment Fee Hub">
+        <input type="hidden" id="optinSummary" name="latest_calculation" value="">
+        <button type="submit" class="btn btn-primary">Send Alerts</button>
+      </form>
+
+      <label class="optin-consent">
+        <input type="checkbox" id="optinConsent" required>
+        <span>I agree to receive optional updates and have read the <a href="privacy-policy.html">Privacy Policy</a>.</span>
+      </label>
+
+      <p id="optinStatus" class="note" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="card">
       <h2>Quick Pricing Guide &amp; FAQ</h2>
       <div class="guide-grid">
@@ -405,265 +448,4 @@
         </div>
         <div class="guide-box">
           <h3>Reverse Math Formula</h3>
-          <p>To net an exact amount after percentage and fixed fees, divide <code>(Net + Fixed)</code> by <code>(1 - Rate)</code>. Use Reverse mode before sending client invoices.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <strong>Are my amounts stored on a server?</strong>
-        <span>No. Calculations run locally in your browser; recent items stay only in your device's <code>localStorage</code>.</span>
-      </div>
-      <div class="faq-item">
-        <strong>Is Payment Fee Hub affiliated with PayPal, Stripe, Wise, or Payoneer?</strong>
-        <span>No. This is an independent estimation utility; all trademarks belong to their respective owners.</span>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 Payment Fee Hub</p>
-      <p>
-        <a href="about.html">About</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy-policy.html">Privacy Policy</a> |
-        <a href="terms.html">Terms</a>
-      </p>
-    </footer>
-  </div>
-
-  <script>
-    const DEFAULTS = {
-      paypal:   { rate: 2.99, fixedMul: 1.0,  label: 'PayPal G&S', note: 'Estimates only — US Card/G&S vs Invoice/Checkout rates vary by account and country.' },
-      stripe:   { rate: 2.90, fixedMul: 0.61, label: 'Stripe',     note: 'Estimates only — Stripe card/invoice fees vary by region, billing method, and currency conversion.' },
-      wise:     { rate: 0.65, fixedMul: 1.20, label: 'Wise',       note: 'Estimates only — Wise transfer fees depend on corridor, payment method, and mid-market FX.' },
-      payoneer: { rate: 2.00, fixedMul: 0.00, label: 'Payoneer',   note: 'Estimates only — Payoneer receiving and withdrawal fees depend on marketplace and bank route.' }
-    };
-
-    const PRESETS = {
-      paypal: [
-        { name: 'US • G&S / Card (2.99%)',    rate: 2.99, fixedMul: 1.0 },
-        { name: 'US • Invoice / Checkout',     rate: 3.49, fixedMul: 1.0 },
-        { name: 'US • Intl (+1.5%)',           rate: 4.49, fixedMul: 1.0 },
-        { name: 'UK • Domestic (2.90%)',       rate: 2.90, fixedMul: 0.61 }
-      ],
-      stripe: [
-        { name: 'US • Cards (2.90%)',          rate: 2.90, fixedMul: 0.61 },
-        { name: 'Global • Intl Cards (3.90%)', rate: 3.90, fixedMul: 0.61 },
-        { name: 'UK • Cards (1.50%)',          rate: 1.50, fixedMul: 0.41 }
-      ],
-      wise: [
-        { name: 'Low Corridor (0.55%)',        rate: 0.55, fixedMul: 1.20 },
-        { name: 'Standard FX (1.10%)',         rate: 1.10, fixedMul: 2.45 }
-      ],
-      payoneer: [
-        { name: 'Standard Receive (2.00%)',    rate: 2.00, fixedMul: 0.00 },
-        { name: 'High Volume (1.00%)',         rate: 1.00, fixedMul: 0.00 }
-      ]
-    };
-
-    const PROFILE_ADD = { standard: 0, invoice: 0.50, intl: 1.50 };
-
-    let currentProvider = 'paypal';
-    let activePresetIdx = 0;
-    let lastSummary = '';
-
-    function getCurrencyMeta() {
-      const sel = document.getElementById('currency');
-      const opt = sel.options[sel.selectedIndex];
-      return {
-        code: sel.value,
-        sym: opt.dataset.sym || '$',
-        baseFixed: parseFloat(opt.dataset.fixed) || 0.49
-      };
-    }
-
-    function applyPresetValues() {
-      const meta = getCurrencyMeta();
-      const presets = PRESETS[currentProvider] || [];
-      const p = presets[activePresetIdx] || { rate: DEFAULTS[currentProvider].rate, fixedMul: DEFAULTS[currentProvider].fixedMul };
-      const profileAdd = PROFILE_ADD[document.getElementById('profile').value] || 0;
-      document.getElementById('rate').value = (p.rate + profileAdd).toFixed(2);
-      document.getElementById('fixedFee').value = (meta.baseFixed * p.fixedMul).toFixed(2);
-    }
-
-    function setProvider(provider) {
-      currentProvider = provider;
-      activePresetIdx = 0;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.provider === provider;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      document.getElementById('providerNote').textContent = DEFAULTS[provider].note;
-      applyPresetValues();
-      renderPresets();
-      calculateAll();
-    }
-
-    function onCurrencyChange() {
-      applyPresetValues();
-      renderPresets();
-      calculateAll();
-    }
-
-    function onProfileChange() {
-      applyPresetValues();
-      calculateAll();
-    }
-
-    function renderPresets() {
-      const wrap = document.getElementById('presets');
-      wrap.innerHTML = '';
-      const presets = PRESETS[currentProvider] || [];
-      presets.forEach((p, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'preset-btn' + (idx === activePresetIdx ? ' active-preset' : '');
-        b.textContent = p.name;
-        b.onclick = () => {
-          activePresetIdx = idx;
-          applyPresetValues();
-          renderPresets();
-          calculateAll();
-        };
-        wrap.appendChild(b);
-      });
-    }
-
-    function calcMode(amount, ratePct, fixed, mode) {
-      const r = Math.min(Math.max(ratePct / 100, 0), 0.95);
-      const amt = Math.max(amount, 0);
-      const f = Math.max(fixed, 0);
-      if (mode === 'forward') {
-        const gross = amt;
-        const fee = amt > 0 ? gross * r + f : 0;
-        const net = Math.max(gross - fee, 0);
-        return { gross, fee, net };
-      }
-      const gross = amt > 0 ? (amt + f) / (1 - r) : 0;
-      const fee = Math.max(gross - amt, 0);
-      const net = amt;
-      return { gross, fee, net };
-    }
-
-    function calculateAll() {
-      const meta = getCurrencyMeta();
-      const mode = document.getElementById('mode').value;
-      const amount = parseFloat(document.getElementById('amount').value) || 0;
-      const rate = parseFloat(document.getElementById('rate').value) || 0;
-      const fixed = parseFloat(document.getElementById('fixedFee').value) || 0;
-
-      const res = calcMode(amount, rate, fixed, mode);
-      document.getElementById('outGross').textContent = meta.sym + res.gross.toFixed(2);
-      document.getElementById('outFee').textContent   = meta.sym + res.fee.toFixed(2);
-      document.getElementById('outNet').textContent   = meta.sym + res.net.toFixed(2);
-
-      if (amount <= 0) {
-        document.getElementById('barNet').style.width = '0%';
-        document.getElementById('barFee').style.width = '0%';
-      } else {
-        const total = res.gross > 0 ? res.gross : 1;
-        const netPct = Math.min(Math.max((res.net / total) * 100, 0), 100);
-        const feePct = Math.max(100 - netPct, 0);
-        document.getElementById('barNet').style.width = netPct.toFixed(1) + '%';
-        document.getElementById('barFee').style.width = feePct.toFixed(1) + '%';
-      }
-
-      const presetName = (PRESETS[currentProvider] && PRESETS[currentProvider][activePresetIdx])
-        ? PRESETS[currentProvider][activePresetIdx].name
-        : DEFAULTS[currentProvider].label;
-
-      lastSummary = `${DEFAULTS[currentProvider].label} [${presetName}] (${meta.code}) | Gross: ${meta.sym}${res.gross.toFixed(2)} | Fee: ${meta.sym}${res.fee.toFixed(2)} | Net: ${meta.sym}${res.net.toFixed(2)}`;
-      renderComparison(amount, meta, mode);
-    }
-
-    function renderComparison(amount, meta, mode) {
-      const heading = document.getElementById('compareHeading');
-      heading.textContent = mode === 'reverse'
-        ? 'Side-by-Side Invoice Comparison (Reverse Estimate)'
-        : 'Side-by-Side Payout Comparison (Forward Estimate)';
-
-      const profileAdd = PROFILE_ADD[document.getElementById('profile').value] || 0;
-      const rows = Object.entries(DEFAULTS).map(([key, cfg]) => {
-        const fixed = meta.baseFixed * cfg.fixedMul;
-        const rate = cfg.rate + profileAdd;
-        const r = calcMode(amount, rate, fixed, mode);
-        return { key, label: cfg.label, rate, fixed, ...r };
-      });
-      const bestVal = mode === 'reverse'
-        ? Math.min(...rows.map(x => x.gross))
-        : Math.max(...rows.map(x => x.net));
-
-      const tbody = document.getElementById('compareBody');
-      tbody.innerHTML = rows.map(r => {
-        const mainVal = mode === 'reverse' ? meta.sym + r.gross.toFixed(2) : meta.sym + r.net.toFixed(2);
-        const isBest = amount > 0 && (mode === 'reverse' ? r.gross === bestVal : r.net === bestVal);
-        const badge = isBest
-          ? `<span class="best-badge">${mode === 'reverse' ? 'Lowest Invoice' : 'Highest Net'}</span>`
-          : '—';
-        return `
-          <tr>
-            <td><strong>${r.label}</strong></td>
-            <td>${r.rate.toFixed(2)}% + ${meta.sym}${r.fixed.toFixed(2)}</td>
-            <td>${meta.sym}${r.fee.toFixed(2)}</td>
-            <td><strong>${mainVal}</strong></td>
-            <td>${badge}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function copyBreakdown() {
-      if (!lastSummary) return;
-      const el = document.getElementById('copyStatus');
-      const showCopied = () => {
-        el.textContent = 'Copied!';
-        setTimeout(() => { el.textContent = ''; }, 1800);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(lastSummary).then(showCopied).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-      function fallbackCopy() {
-        const ta = document.createElement('textarea');
-        ta.value = lastSummary;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showCopied();
-      }
-    }
-
-    function saveHistory() {
-      if (!lastSummary) return;
-      const key = 'pfh_history_v1';
-      const list = JSON.parse(localStorage.getItem(key) || '[]');
-      list.unshift({ text: lastSummary, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
-      renderHistory();
-    }
-
-    function clearHistory() {
-      localStorage.removeItem('pfh_history_v1');
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const list = JSON.parse(localStorage.getItem('pfh_history_v1') || '[]');
-      const ul = document.getElementById('historyList');
-      if (!list.length) {
-        ul.innerHTML = '<li><span class="note">No saved calculations yet.</span></li>';
-        return;
-      }
-      ul.innerHTML = list.map(item => `<li><span>${item.text}</span><span class="note">${item.time}</span></li>`).join('');
-    }
-
-    applyPresetValues();
-    renderPresets();
-    renderHistory();
-    calculateAll();
-  </script>
-</body>
-</html>
+          <p>To net an exact
