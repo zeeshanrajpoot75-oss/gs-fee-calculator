@@ -5,47 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PayPal Transfer Fee Calculator (US) | Payment Fee Hub</title>
   <meta name="description" content="Calculate US PayPal transfer fees, Friends & Family vs Goods & Services costs, international transfer charges, and reverse net amounts." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://paymentfeehub.com/paypal-transfer-fee-calculator.html" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
+      --bg-top: #e8f1fb;
+      --bg-bottom: #f5f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ef;
+      --brand: #0070ba;
+      --brand-dark: #00457c;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 60%, #eef2f7 100%);
+      min-height: 100vh;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 56px; }
-    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    h1 { margin: 0 0 8px; font-size: 30px; }
-    .sub { color: var(--muted); margin: 0 0 24px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 24px 22px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 69, 124, 0.16);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 0.96rem; }
+    nav.top-nav, footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.top-nav { text-align: center; margin: 16px 0 20px; font-size: 0.94rem; line-height: 1.9; }
+    nav.top-nav a { margin: 0 8px; display: inline-block; }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.98rem;
     }
     .results {
       display: grid;
@@ -54,33 +72,55 @@
       margin-top: 18px;
     }
     .box {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: #f8fafc;
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 14px;
     }
-    .box span { display: block; font-size: 12px; color: var(--muted); }
-    .box strong { font-size: 20px; color: var(--accent); }
-    .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
-    h2 { font-size: 20px; margin: 0 0 10px; }
+    .box span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .box strong { font-size: 1.35rem; color: var(--brand-dark); }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-top: 14px;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--brand-dark); }
     ul { margin: 8px 0 0 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a>
-      <a href="paypal-invoice-fee.html">Invoice Fee</a>
-      <a href="ebay-paypal-fee-calculator.html">eBay + PayPal</a>
-      <a href="privacy-policy.html">Privacy</a>
+    <header class="hero">
+      <h1>PayPal Transfer Fee Calculator</h1>
+      <p>Estimate US PayPal transfer fees, net payout, and reverse gross amount to receive an exact total.</p>
+    </header>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="index.html">Calculator</a> |
+      <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
+      <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
+      <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
+      <a href="ebay-paypal-fee-calculator.html">eBay Fee Guide</a> |
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
       <a href="terms.html">Terms</a>
     </nav>
 
-    <h1>PayPal Transfer Fee Calculator</h1>
-    <p class="sub">Estimate US PayPal transfer fees, net payout, and reverse gross amount to receive an exact total.</p>
-
-    <div class="card">
+    <main class="card">
       <div class="grid">
         <div>
           <label for="amount">Amount (USD)</label>
@@ -109,17 +149,35 @@
         <div class="box"><span>Recipient Gets</span><strong id="net">$100.00</strong></div>
         <div class="box"><span>Total to Send</span><strong id="gross">$100.00</strong></div>
       </div>
-      <p class="note">Rates are planning estimates for US accounts and may vary by currency conversion, payout method, or PayPal policy updates.</p>
-    </div>
+      <div class="note">
+        <strong>Disclaimer:</strong> Rates are planning estimates for US accounts and may vary by currency conversion, payout method, or PayPal policy updates. Always confirm final charges in your PayPal dashboard.
+      </div>
+    </main>
 
-    <div class="card">
+    <section class="card">
       <h2>How PayPal Transfer Fees Work</h2>
       <ul>
         <li><strong>Friends &amp; Family (funded by balance/bank):</strong> Usually free for domestic US transfers, while card-funded transfers carry a fee.</li>
         <li><strong>Goods &amp; Services:</strong> Includes buyer/seller protection and uses a percentage plus fixed fee.</li>
         <li><strong>International transfers:</strong> May add cross-border percentages and FX spreads on top of base rates.</li>
       </ul>
-    </div>
+      <p style="margin-top:12px; color:var(--muted);">Need side-by-side comparisons across Stripe, Wise, and Payoneer? Use the main <a href="index.html" style="color:var(--brand); font-weight:600; text-decoration:none;">Payment Fee Hub Calculator</a>.</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Payment Fee Hub</p>
+      <p>
+        <a href="index.html">Calculator</a> |
+        <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
+        <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
+        <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
+        <a href="ebay-paypal-fee-calculator.html">eBay Fee Guide</a> |
+        <a href="about.html">About</a> |
+        <a href="contact.html">Contact</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms</a>
+      </p>
+    </footer>
   </div>
 
   <script>
@@ -163,7 +221,9 @@
       grossEl.textContent = fmt(gross);
     }
 
-    [amountEl, modeEl, typeEl].forEach(el => el.addEventListener('input', calc));
+    amountEl.addEventListener('input', calc);
+    modeEl.addEventListener('change', calc);
+    typeEl.addEventListener('change', calc);
     calc();
   </script>
 </body>
