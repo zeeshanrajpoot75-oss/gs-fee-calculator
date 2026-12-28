@@ -300,11 +300,31 @@
       .grid-2, .metrics { grid-template-columns: 1fr; }
     }
   </style>
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><meta property="og:title" content="PayPal, Stripe &amp; Wise Fee Calculator - US, UK, Canada &amp; Europe"><meta property="og:description" content="Free PayPal, Stripe and Wise fee calculator for freelancers and sellers in the US, UK, Canada and Europe. USD, GBP, EUR, CAD and CHF."><meta property="og:url" content="https://paymentfeehub.com/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PayPal, Stripe & Wise Fee Calculator - US, UK, Canada & Europe", "url": "https://paymentfeehub.com/index.html", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
-<body><div class="pf-head"><a href="index.html"><img src="logo.svg" alt="">Payment Fee Hub</a><nav><a href="index.html">Calculator</a><a href="stripe-fee-calculator.html">Stripe</a><a href="invoice-generator.html">Invoice</a><a href="overdue-invoice-reminder.html">Get Paid</a><a href="#tools">All tools</a><a href="contact.html">Contact</a></nav></div>
+<link rel="icon" href="logo.svg"><style>
+body.pf{margin:0;font-family:system-ui,sans-serif;background:#f5f7fb;color:#0f172a;line-height:1.65}
+.pf .wrap{max-width:920px;margin:auto;padding:24px 16px}.pf .hero{background:linear-gradient(135deg,#00457c,#0070ba);color:#fff;padding:28px;border-radius:16px;text-align:center}.pf .hero p{color:#fff}
+.pf .card{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:22px;margin-top:18px}
+.pf input,.pf select,.pf textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:4px 0 12px}
+.pf label{display:block;font-weight:700}.pf button{background:#0070ba;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.pf output{display:block;background:#eef6fd;border-radius:10px;padding:14px;margin:12px 0;font-weight:700;white-space:pre-wrap}
+.pf-head{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #dbe4ef;font:600 14px system-ui,sans-serif}
+.pf-head a{color:#00457c;text-decoration:none;margin-right:14px}.pf-head img{height:30px;vertical-align:middle;margin-right:8px}.hero .site-logo{display:none}
+.pf-box{max-width:888px;box-sizing:border-box;margin:18px auto;padding:22px;background:#fff;border:1px solid #dbe4ef;border-radius:16px;font-family:system-ui,sans-serif;color:#0f172a}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.pf-grid a{border:1px solid #dbe4ef;border-radius:12px;padding:14px;color:#00457c;text-decoration:none;font-weight:700}.pf-grid a:hover{border-color:#0070ba;background:#eef6fd}.pf-grid small{display:block;font-weight:400;color:#475569}
+.pf-foot{text-align:center;padding:24px 16px;font:14px/2 system-ui,sans-serif}.pf-foot a{margin:0 8px;color:#0070ba}
+@media print{.pf-head,.pf-box,.pf-foot{display:none}}
+.pf-head nav{display:flex;flex-wrap:wrap;gap:4px 14px}.pf-head nav a{margin:0}.pf-head a{white-space:nowrap}.pf-head img{width:30px}.pf-foot a{display:inline-block}
+
+.hero{display:block!important;text-align:center!important}
+.wrap .pf-box{max-width:100%;margin:18px 0}
+.pf-tool .hero h1{margin:0 0 6px;font-size:1.65rem;line-height:1.35}.pf-tool .hero p{margin:0}
+.pf-tool .card h2{margin:0 0 10px;font-size:1.2rem;color:#00457c}.pf-tool .card h3{margin:14px 0 4px;font-size:1rem}.pf-tool .card p{margin:0 0 10px;color:#475569}
+.faq-item span strong{display:inline}.wrap>.hero{margin-bottom:18px}.pf-box h2{margin:0 0 10px!important;font-size:1.2rem!important;color:#00457c!important}
+@media(max-width:520px){.pf-head nav{gap:4px 10px;font-size:13px}table{font-size:.78rem}th,td{padding:8px 3px!important}th{font-size:.68rem!important}}
+</style><meta property="og:title" content="PayPal, Stripe &amp; Wise Fee Calculator - US, UK, Canada &amp; Europe"><meta property="og:description" content="Free PayPal, Stripe and Wise fee calculator for freelancers and sellers in the US, UK, Canada and Europe. USD, GBP, EUR, CAD and CHF."><meta property="og:url" content="https://paymentfeehub.com/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PayPal, Stripe & Wise Fee Calculator - US, UK, Canada & Europe", "url": "https://paymentfeehub.com/index.html", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><div class="pf-head"><a href="index.html"><img src="logo.svg" alt="" width="30" height="30">Payment Fee Hub</a><nav><a href="index.html">Calculator</a><a href="stripe-fee-calculator.html">Stripe</a><a href="invoice-generator.html">Invoice</a><a href="overdue-invoice-reminder.html">Get Paid</a><a href="#tools">All tools</a><a href="contact.html">Contact</a></nav></div>
   <div class="wrap">
     <header class="hero">
-      <img src="logo.svg" alt="Payment Fee Hub logo" class="site-logo">
       <div>
         <h1>Payment Fee Hub</h1>
         <p>Estimate PayPal Goods &amp; Services, Stripe, Wise &amp; Payoneer fees — with country/product presets &amp; payout comparison.</p>
@@ -315,7 +335,7 @@
 
     <main class="card">
       <div class="tabs" role="tablist" aria-label="Payment Providers">
-        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-provider="paypal">PayPal (G&amp;S)</button>
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-provider="paypal">PayPal</button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-provider="stripe">Stripe</button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-provider="wise">Wise</button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-provider="payoneer">Payoneer</button>
@@ -325,8 +345,8 @@
         <div>
           <label for="mode">Calculation Mode</label>
           <select id="mode">
-            <option value="forward">Forward: Buyer sends X → Net received</option>
-            <option value="reverse">Reverse: Want net X → Charge gross</option>
+            <option value="forward">Amount sent → you receive</option>
+            <option value="reverse">You want → amount to charge</option>
           </select>
         </div>
         <div>
@@ -340,12 +360,8 @@
           </select>
         </div>
         <div>
-          <label for="profile">Rate Scenario</label>
-          <select id="profile">
-            <option value="standard">Standard Estimate</option>
-            <option value="invoice">Invoice / Checkout (+0.50%)</option>
-            <option value="intl">Cross-Border / FX (+1.50%)</option>
-          </select>
+          <label for="profile">Extra Surcharge</label>
+          <select id="profile"><option value="standard">None</option><option value="invoice">Add +0.50%</option><option value="intl">Add +1.50% (cross-border)</option></select>
         </div>
       </div>
 
@@ -374,19 +390,19 @@
       <div class="result-box">
         <div class="metrics">
           <div class="metric"><span>Total / Gross</span><strong id="outGross">$100.00</strong></div>
-          <div class="metric"><span>Estimated Fee</span><strong id="outFee">$3.48</strong></div>
-          <div class="metric"><span>Net Received</span><strong id="outNet">$96.52</strong></div>
+          <div class="metric"><span>Estimated Fee</span><strong id="outFee">$2.99</strong></div>
+          <div class="metric"><span>Net Received</span><strong id="outNet">$97.01</strong></div>
         </div>
         <div class="bar-wrap" aria-hidden="true">
-          <div id="barNet" class="bar-net" style="width:96%"></div>
-          <div id="barFee" class="bar-fee" style="width:4%"></div>
+          <div id="barNet" class="bar-net" style="width:97%"></div>
+          <div id="barFee" class="bar-fee" style="width:3%"></div>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" id="copyBtn">Copy Breakdown</button>
           <button class="btn btn-ghost" type="button" id="saveBtn">Save to History</button>
           <span id="copyStatus" class="note" style="margin:0;"></span>
         </div>
-        <p id="providerNote" class="note">Estimates only — US Card/G&amp;S vs Invoice/Checkout rates vary by account and country.</p>
+        <p id="providerNote" class="note">Estimates only. PayPal fees vary by country, payment type and account.</p>
         <div class="disclaimer-strip">
           <strong>Disclaimer:</strong> Default presets are planning estimates, not official guarantees. Payment processors update pricing by region, card network, checkout product (Invoice vs. Card/G&amp;S), and FX spread. Always confirm final charges inside your payment dashboard.
         </div>
@@ -435,7 +451,7 @@
       </form>
 
       <label class="optin-consent">
-        <input type="checkbox" id="optinConsent" required>
+        <input type="checkbox" id="optinConsent" form="optinForm" required>
         <span>I agree to receive optional updates and have read the <a href="privacy-policy.html">Privacy Policy</a>.</span>
       </label>
 
@@ -447,7 +463,7 @@
       <div class="guide-grid">
         <div class="guide-box">
           <h3><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Fee Guide</a></h3>
-          <p>Understand US Goods &amp; Services percentages, fixed fees, and protection rules before billing.</p>
+          <p>Understand US Goods &amp; Services percentages and protection rules before billing.</p>
         </div>
         <div class="guide-box">
           <h3><a href="paypal-transfer-fee-calculator.html">PayPal Transfer Fee Calculator</a></h3>
@@ -497,39 +513,54 @@
       </div>
     </section>
 
-    <div class="pf-box" id="tools"><h2>More free tools</h2><div class="pf-grid"><a href="overdue-invoice-reminder.html">Get Paid<small>Chase late invoices</small></a><a href="stripe-fee-calculator.html">Stripe Fees<small>US, UK, Canada, Europe</small></a><a href="fiverr-upwork-fee-calculator.html">Fiverr &amp; Upwork<small>Your take-home pay</small></a><a href="client-quote-builder.html">Quote Builder<small>Price plus client message</small></a><a href="invoice-generator.html">Invoice Generator<small>Print or save as PDF</small></a><a href="freelance-rate-calculator.html">Hourly Rate<small>What to charge</small></a><a href="refund-fee-calculator.html">Refund Loss<small>Cost of a refund</small></a><a href="late-payment-interest-calculator.html">Late Payment<small>Interest on overdue invoices</small></a><a href="vat-gst-calculator.html">VAT / GST<small>Add or remove tax</small></a><a href="paypal-transfer-fee-calculator.html">PayPal Transfer<small>Transfer fees</small></a></div></div><footer class="pf-foot"><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a><a href="paypal-invoice-fee.html">Invoice Fee Guide</a><a href="ebay-paypal-fee-calculator.html">eBay Fees</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><br>&copy; 2026 Payment Fee Hub</footer>
+    <div class="pf-box" id="tools"><h2>More free tools</h2><div class="pf-grid"><a href="overdue-invoice-reminder.html">Get Paid<small>Chase late invoices</small></a><a href="stripe-fee-calculator.html">Stripe Fees<small>US, UK, Canada, Europe</small></a><a href="fiverr-upwork-fee-calculator.html">Fiverr &amp; Upwork<small>Your take-home pay</small></a><a href="client-quote-builder.html">Quote Builder<small>Price plus client message</small></a><a href="invoice-generator.html">Invoice Generator<small>Print or save as PDF</small></a><a href="freelance-rate-calculator.html">Hourly Rate<small>What to charge</small></a><a href="refund-fee-calculator.html">Refund Loss<small>Cost of a refund</small></a><a href="late-payment-interest-calculator.html">Late Payment<small>Interest on overdue invoices</small></a><a href="vat-gst-calculator.html">VAT / GST<small>Add or remove tax</small></a><a href="paypal-transfer-fee-calculator.html">PayPal Transfer<small>Transfer fees</small></a></div></div><footer class="pf-foot"><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a>
+<a href="paypal-invoice-fee.html">Invoice Fee Guide</a>
+<a href="ebay-paypal-fee-calculator.html">eBay Fees</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a><br>&copy; 2026 Payment Fee Hub</footer>
   </div>
 
   <script>
     const DEFAULTS = {
-      paypal:   { rate: 2.99, fixedMul: 0,  label: 'PayPal G&S', note: 'Estimates only — US Card/G&S vs Invoice/Checkout rates vary by account and country.' },
-      stripe:   { rate: 2.90, fixedMul: 0.61, label: 'Stripe',     note: 'Estimates only — Stripe card/invoice fees vary by region, billing method, and currency conversion.' },
-      wise:     { rate: 0.65, fixedMul: 1.20, label: 'Wise',       note: 'Estimates only — Wise transfer fees depend on corridor, payment method, and mid-market FX.' },
-      payoneer: { rate: 2.00, fixedMul: 0.00, label: 'Payoneer',   note: 'Estimates only — Payoneer receiving and withdrawal fees depend on marketplace and bank route.' }
+      paypal:   { label: 'PayPal',            note: 'Estimates only. PayPal fees vary by country, payment type and account.' },
+      stripe:   { label: 'Stripe',            note: 'Estimates only. Standard card rates; premium cards and currency conversion can cost more.' },
+      wise:     { label: 'Wise (sample)',     note: 'Sample rate only. Wise fees depend on the route. Enter the rate from your Wise quote.' },
+      payoneer: { label: 'Payoneer (sample)', note: 'Sample rate only. Enter the fee shown in your Payoneer account.' }
     };
 
     const PRESETS = {
       paypal: [
-        { name: 'US • G&S Send Money (2.99%)', rate: 2.99, fixedMul: 0 },
-        { name: 'US • Card (2.99% + fixed)', rate: 2.99, fixedMul: 1.0 },
-        { name: 'US • Invoice / Checkout',     rate: 3.49, fixedMul: 1.0 },
-        { name: 'US • Intl (+1.5%)',           rate: 4.49, fixedMul: 0 },
-        { name: 'UK • Domestic (2.90%)',       rate: 2.90, fixedMul: 0.61 }
+        { name: 'US • G&S Send Money (2.99%)', cur: 'USD', rate: 2.99, fixed: 0 },
+        { name: 'US • Card (2.99% + $0.49)', cur: 'USD', rate: 2.99, fixed: 0.49 },
+        { name: 'US • Checkout (3.49% + $0.49)', cur: 'USD', rate: 3.49, fixed: 0.49 },
+        { name: 'US • International G&S (4.49%)', cur: 'USD', rate: 4.49, fixed: 0 },
+        { name: 'UK • Domestic (2.9% + 30p)', cur: 'GBP', rate: 2.90, fixed: 0.30 },
+        { name: 'Canada • Domestic (2.9% + C$0.30)', cur: 'CAD', rate: 2.90, fixed: 0.30 },
+        { name: 'Europe • Estimate (varies by country)', cur: 'EUR', rate: 2.90, fixed: 0.35 },
+        { name: 'Switzerland • Estimate', cur: 'CHF', rate: 2.90, fixed: 0.55 }
       ],
       stripe: [
-        { name: 'US • Cards (2.90%)',          rate: 2.90, fixedMul: 0.61 },
-        { name: 'Global • Intl Cards (3.90%)', rate: 3.90, fixedMul: 0.61 },
-        { name: 'UK • Cards (1.50%)',          rate: 1.50, fixedMul: 0.41 }
+        { name: 'US • Cards (2.9% + $0.30)', cur: 'USD', rate: 2.90, fixed: 0.30 },
+        { name: 'US • International Cards (4.4% + $0.30)', cur: 'USD', rate: 4.40, fixed: 0.30 },
+        { name: 'UK • Cards (1.5% + 20p)', cur: 'GBP', rate: 1.50, fixed: 0.20 },
+        { name: 'Canada • Cards (2.9% + C$0.30)', cur: 'CAD', rate: 2.90, fixed: 0.30 },
+        { name: 'EEA • Cards (1.5% + €0.25)', cur: 'EUR', rate: 1.50, fixed: 0.25 },
+        { name: 'Switzerland • Cards (2.9% + CHF 0.30)', cur: 'CHF', rate: 2.90, fixed: 0.30 }
       ],
       wise: [
-        { name: 'Low Corridor (0.55%)',        rate: 0.55, fixedMul: 1.20 },
-        { name: 'Standard FX (1.10%)',         rate: 1.10, fixedMul: 2.45 }
+        { name: 'Sample low (0.55%)', rate: 0.55, fixedMul: 1.20 },
+        { name: 'Sample standard (1.10%)', rate: 1.10, fixedMul: 2.45 }
       ],
       payoneer: [
-        { name: 'Standard Receive (2.00%)',    rate: 2.00, fixedMul: 0.00 },
-        { name: 'High Volume (1.00%)',         rate: 1.00, fixedMul: 0.00 }
+        { name: 'Sample (2.00%)', rate: 2.00, fixedMul: 0 },
+        { name: 'Sample (1.00%)', rate: 1.00, fixedMul: 0 }
       ]
     };
+
+    const fixedFor = (p, meta) => p.fixed !== undefined ? p.fixed : meta.baseFixed * p.fixedMul;
+    const indexForCurrency = (provider, code) => Math.max(0, PRESETS[provider].findIndex(p => !p.cur || p.cur === code));
 
     const PROFILE_ADD = { standard: 0, invoice: 0.50, intl: 1.50 };
 
@@ -550,16 +581,16 @@
     function applyPresetValues() {
       const meta = getCurrencyMeta();
       const presets = PRESETS[currentProvider] || [];
-      const p = presets[activePresetIdx] || { rate: DEFAULTS[currentProvider].rate, fixedMul: DEFAULTS[currentProvider].fixedMul };
+      const p = presets[activePresetIdx];
       const profileAdd = PROFILE_ADD[document.getElementById('profile').value] || 0;
       document.getElementById('rate').value = (p.rate + profileAdd).toFixed(2);
-      document.getElementById('fixedFee').value = (meta.baseFixed * p.fixedMul).toFixed(2);
+      document.getElementById('fixedFee').value = fixedFor(p, meta).toFixed(2);
     }
 
     function setProvider(provider) {
       if (!DEFAULTS[provider]) return;
       currentProvider = provider;
-      activePresetIdx = 0;
+      activePresetIdx = indexForCurrency(provider, getCurrencyMeta().code);
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.provider === provider;
         btn.classList.toggle('active', active);
@@ -582,6 +613,7 @@
         b.textContent = p.name;
         b.addEventListener('click', () => {
           activePresetIdx = idx;
+          if (p.cur) document.getElementById('currency').value = p.cur;
           applyPresetValues();
           renderPresets();
           calculateAll();
@@ -647,21 +679,23 @@
 
       const profileAdd = PROFILE_ADD[document.getElementById('profile').value] || 0;
       const rows = Object.entries(DEFAULTS).map(([key, cfg]) => {
-        const fixed = meta.baseFixed * cfg.fixedMul;
-        const rate = cfg.rate + profileAdd;
+        const p = PRESETS[key][indexForCurrency(key, meta.code)];
+        const fixed = fixedFor(p, meta);
+        const rate = p.rate + profileAdd;
         const r = calcMode(amount, rate, fixed, mode);
         return { key, label: cfg.label, rate, fixed, ...r };
       });
       const bestVal = mode === 'reverse'
-        ? Math.min(...rows.map(x => x.gross))
-        : Math.max(...rows.map(x => x.net));
+        ? Math.min(...rows.slice(0, 2).map(x => x.gross))
+        : Math.max(...rows.slice(0, 2).map(x => x.net));
 
       const tbody = document.getElementById('compareBody');
       tbody.innerHTML = rows.map(r => {
         const mainVal = mode === 'reverse' ? meta.sym + r.gross.toFixed(2) : meta.sym + r.net.toFixed(2);
-        const isBest = amount > 0 && (mode === 'reverse' ? r.gross === bestVal : r.net === bestVal);
+        const tie = mode === 'reverse' ? rows[0].gross === rows[1].gross : rows[0].net === rows[1].net;
+        const isBest = !tie && amount > 0 && (r.key === 'paypal' || r.key === 'stripe') && (mode === 'reverse' ? r.gross === bestVal : r.net === bestVal);
         const badge = isBest
-          ? `<span class="best-badge">${mode === 'reverse' ? 'Lowest Invoice' : 'Highest Net'}</span>`
+          ? `<span class="best-badge">${r.key === 'paypal' ? 'Beats Stripe' : 'Beats PayPal'}</span>`
           : '—';
         return `
           <tr>
@@ -700,22 +734,26 @@
       }
     }
 
+    function readHistory() {
+      try { return JSON.parse(localStorage.getItem('pfh_history_v1') || '[]'); } catch (e) { return []; }
+    }
+
     function saveHistory() {
       if (!lastSummary) return;
       const key = 'pfh_history_v1';
-      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      const list = readHistory();
       list.unshift({ text: lastSummary, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
+      try { localStorage.setItem(key, JSON.stringify(list.slice(0, 5))); } catch (e) {}
       renderHistory();
     }
 
     function clearHistory() {
-      localStorage.removeItem('pfh_history_v1');
+      try { localStorage.removeItem('pfh_history_v1'); } catch (e) {}
       renderHistory();
     }
 
     function renderHistory() {
-      const list = JSON.parse(localStorage.getItem('pfh_history_v1') || '[]');
+      const list = readHistory();
       const ul = document.getElementById('historyList');
       if (!list.length) {
         ul.innerHTML = '<li><span class="note">No saved calculations yet.</span></li>';
@@ -729,6 +767,7 @@
     });
     document.getElementById('mode').addEventListener('change', calculateAll);
     document.getElementById('currency').addEventListener('change', () => {
+      activePresetIdx = indexForCurrency(currentProvider, getCurrencyMeta().code);
       applyPresetValues();
       renderPresets();
       calculateAll();
@@ -763,12 +802,12 @@
           if (res.ok) {
             optinForm.reset();
             if (summaryField) summaryField.value = lastSummary;
-            status.textContent = 'Subscribed! Check your inbox for updates.';
+            status.textContent = 'Thank you. You are on the list.';
           } else {
-            status.textContent = 'Submit nahi ho saka — thori der baad try karo.';
+            status.textContent = 'Could not submit. Please try again later.';
           }
         } catch {
-          status.textContent = 'Network issue aaya — dobara try karo.';
+          status.textContent = 'Network problem. Please try again.';
         }
       });
     }
