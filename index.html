@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Fee Hub - PayPal G&amp;S, Stripe, Wise &amp; Payoneer Calculator</title>
-  <meta name="description" content="Calculate PayPal Goods & Services fees, Stripe charges, Wise transfers, and Payoneer payouts across 12 currencies with country/product presets and side-by-side comparison.">
+  <title>PayPal, Stripe &amp; Wise Fee Calculator - US, UK, Canada &amp; Europe</title>
+  <meta name="description" content="Free PayPal, Stripe and Wise fee calculator for freelancers and sellers in the US, UK, Canada and Europe. USD, GBP, EUR, CAD and CHF.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Payment Fee Hub - Payment Fee Calculator &amp; Comparison">
   <meta property="og:description" content="Estimate forward and reverse fees for PayPal G&amp;S, Stripe, Wise, and Payoneer in one clean hub.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="logo.png">
+  
   <link rel="canonical" href="https://paymentfeehub.com/">
   <style>
     :root {
@@ -300,28 +300,18 @@
       .grid-2, .metrics { grid-template-columns: 1fr; }
     }
   </style>
-</head>
-<body>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><meta property="og:title" content="PayPal, Stripe &amp; Wise Fee Calculator - US, UK, Canada &amp; Europe"><meta property="og:description" content="Free PayPal, Stripe and Wise fee calculator for freelancers and sellers in the US, UK, Canada and Europe. USD, GBP, EUR, CAD and CHF."><meta property="og:url" content="https://paymentfeehub.com/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PayPal, Stripe & Wise Fee Calculator - US, UK, Canada & Europe", "url": "https://paymentfeehub.com/index.html", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><div class="pf-head"><a href="index.html"><img src="logo.svg" alt="">Payment Fee Hub</a><nav><a href="index.html">Calculator</a><a href="stripe-fee-calculator.html">Stripe</a><a href="invoice-generator.html">Invoice</a><a href="overdue-invoice-reminder.html">Get Paid</a><a href="#tools">All tools</a><a href="contact.html">Contact</a></nav></div>
   <div class="wrap">
     <header class="hero">
-      <img src="logo.png" alt="Payment Fee Hub logo" class="site-logo">
+      <img src="logo.svg" alt="Payment Fee Hub logo" class="site-logo">
       <div>
         <h1>Payment Fee Hub</h1>
         <p>Estimate PayPal Goods &amp; Services, Stripe, Wise &amp; Payoneer fees — with country/product presets &amp; payout comparison.</p>
       </div>
     </header>
 
-    <nav class="top-nav" aria-label="Primary Navigation">
-      <a href="index.html">Calculator</a> |
-      <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
-      <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
-      <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
-      <a href="ebay-paypal-fee-calculator.html">eBay Fee Guide</a> |
-      <a href="about.html">About</a> |
-      <a href="contact.html">Contact</a> |
-      <a href="privacy-policy.html">Privacy Policy</a> |
-      <a href="terms.html">Terms</a>
-    </nav>
+    
 
     <main class="card">
       <div class="tabs" role="tablist" aria-label="Payment Providers">
@@ -346,14 +336,7 @@
             <option value="GBP" data-sym="£" data-fixed="0.30">GBP (£)</option>
             <option value="EUR" data-sym="€" data-fixed="0.35">EUR (€)</option>
             <option value="CAD" data-sym="CA$" data-fixed="0.59">CAD (CA$)</option>
-            <option value="AUD" data-sym="A$" data-fixed="0.59">AUD (A$)</option>
-            <option value="JPY" data-sym="¥" data-fixed="40">JPY (¥)</option>
             <option value="CHF" data-sym="CHF " data-fixed="0.55">CHF</option>
-            <option value="NZD" data-sym="NZ$" data-fixed="0.59">NZD (NZ$)</option>
-            <option value="SGD" data-sym="S$" data-fixed="0.50">SGD (S$)</option>
-            <option value="INR" data-sym="₹" data-fixed="3">INR (₹)</option>
-            <option value="PKR" data-sym="₨" data-fixed="50">PKR (₨)</option>
-            <option value="AED" data-sym="AED " data-fixed="1.80">AED</option>
           </select>
         </div>
         <div>
@@ -378,7 +361,7 @@
           </div>
           <div>
             <label for="fixedFee">Fixed Fee</label>
-            <input id="fixedFee" type="number" min="0" step="0.01" value="0.49">
+            <input id="fixedFee" type="number" min="0" step="0.01" value="0">
           </div>
         </div>
       </div>
@@ -514,25 +497,12 @@
       </div>
     </section>
 
-    <footer>
-      <p>&copy; 2026 Payment Fee Hub</p>
-      <p>
-        <a href="index.html">Calculator</a> |
-        <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
-        <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
-        <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
-        <a href="ebay-paypal-fee-calculator.html">eBay Fee Guide</a> |
-        <a href="about.html">About</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy-policy.html">Privacy Policy</a> |
-        <a href="terms.html">Terms</a>
-      </p>
-    </footer>
+    <div class="pf-box" id="tools"><h2>More free tools</h2><div class="pf-grid"><a href="overdue-invoice-reminder.html">Get Paid<small>Chase late invoices</small></a><a href="stripe-fee-calculator.html">Stripe Fees<small>US, UK, Canada, Europe</small></a><a href="fiverr-upwork-fee-calculator.html">Fiverr &amp; Upwork<small>Your take-home pay</small></a><a href="client-quote-builder.html">Quote Builder<small>Price plus client message</small></a><a href="invoice-generator.html">Invoice Generator<small>Print or save as PDF</small></a><a href="freelance-rate-calculator.html">Hourly Rate<small>What to charge</small></a><a href="refund-fee-calculator.html">Refund Loss<small>Cost of a refund</small></a><a href="late-payment-interest-calculator.html">Late Payment<small>Interest on overdue invoices</small></a><a href="vat-gst-calculator.html">VAT / GST<small>Add or remove tax</small></a><a href="paypal-transfer-fee-calculator.html">PayPal Transfer<small>Transfer fees</small></a></div></div><footer class="pf-foot"><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a><a href="paypal-invoice-fee.html">Invoice Fee Guide</a><a href="ebay-paypal-fee-calculator.html">eBay Fees</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><br>&copy; 2026 Payment Fee Hub</footer>
   </div>
 
   <script>
     const DEFAULTS = {
-      paypal:   { rate: 2.99, fixedMul: 1.0,  label: 'PayPal G&S', note: 'Estimates only — US Card/G&S vs Invoice/Checkout rates vary by account and country.' },
+      paypal:   { rate: 2.99, fixedMul: 0,  label: 'PayPal G&S', note: 'Estimates only — US Card/G&S vs Invoice/Checkout rates vary by account and country.' },
       stripe:   { rate: 2.90, fixedMul: 0.61, label: 'Stripe',     note: 'Estimates only — Stripe card/invoice fees vary by region, billing method, and currency conversion.' },
       wise:     { rate: 0.65, fixedMul: 1.20, label: 'Wise',       note: 'Estimates only — Wise transfer fees depend on corridor, payment method, and mid-market FX.' },
       payoneer: { rate: 2.00, fixedMul: 0.00, label: 'Payoneer',   note: 'Estimates only — Payoneer receiving and withdrawal fees depend on marketplace and bank route.' }
@@ -540,9 +510,10 @@
 
     const PRESETS = {
       paypal: [
-        { name: 'US • G&S / Card (2.99%)',    rate: 2.99, fixedMul: 1.0 },
+        { name: 'US • G&S Send Money (2.99%)', rate: 2.99, fixedMul: 0 },
+        { name: 'US • Card (2.99% + fixed)', rate: 2.99, fixedMul: 1.0 },
         { name: 'US • Invoice / Checkout',     rate: 3.49, fixedMul: 1.0 },
-        { name: 'US • Intl (+1.5%)',           rate: 4.49, fixedMul: 1.0 },
+        { name: 'US • Intl (+1.5%)',           rate: 4.49, fixedMul: 0 },
         { name: 'UK • Domestic (2.90%)',       rate: 2.90, fixedMul: 0.61 }
       ],
       stripe: [

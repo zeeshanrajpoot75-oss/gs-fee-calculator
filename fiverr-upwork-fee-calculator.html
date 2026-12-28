@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiverr Fee Calculator &amp; Upwork Fee Calculator</title>
+  <meta name="description" content="See what you keep from an order and what to charge to cover the platform fee.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://paymentfeehub.com/fiverr-upwork-fee-calculator.html">
+  
+  <style>
+    :root {
+      --bg-top: #e8f1fb;
+      --bg-bottom: #f5f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ef;
+      --brand: #0070ba;
+      --brand-dark: #00457c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 112, 186, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(14, 165, 233, 0.12), transparent 34%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #eef2f7 100%);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 44px; }
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 24px 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 69, 124, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+    .site-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 1.68rem; }
+    .hero p { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; }
+    nav.top-nav, footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    nav.top-nav a:visited, footer a:visited { color: var(--brand); }
+    nav.top-nav a:hover, footer a:hover { text-decoration: underline; }
+    nav.top-nav { text-align: center; margin: 16px 0 20px; font-size: 0.94rem; line-height: 1.9; }
+    nav.top-nav a { margin: 0 8px; display: inline-block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    h2 { margin: 22px 0 8px; font-size: 1.15rem; color: var(--brand-dark); }
+    h2:first-child { margin-top: 0; }
+    p { margin: 0 0 12px; color: var(--ink); }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    @media (max-width: 700px) { .hero { text-align: center; flex-direction: column; } }
+  label{display:block;font-weight:700;margin-top:10px}input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}output{display:block;font-size:1.3rem;font-weight:700;margin-top:14px;white-space:pre-wrap}@media print{.noprint,nav,footer,.hero{display:none}}
+</style>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><meta property="og:title" content="Fiverr Fee Calculator &amp; Upwork Fee Calculator"><meta property="og:description" content="See what you keep from an order and what to charge to cover the platform fee."><meta property="og:url" content="https://paymentfeehub.com/fiverr-upwork-fee-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fiverr Fee Calculator & Upwork Fee Calculator", "url": "https://paymentfeehub.com/fiverr-upwork-fee-calculator.html", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body class="pf"><div class="pf-head"><a href="index.html"><img src="logo.svg" alt="">Payment Fee Hub</a><nav><a href="index.html">Calculator</a><a href="stripe-fee-calculator.html">Stripe</a><a href="invoice-generator.html">Invoice</a><a href="overdue-invoice-reminder.html">Get Paid</a><a href="#tools">All tools</a><a href="contact.html">Contact</a></nav></div><div class="wrap"><header class="hero"><div><h1>Fiverr &amp; Upwork Fee Calculator</h1><p>See what you keep from an order and what to charge to cover the platform fee.</p></div></header><main class="card"><label>Order amount (USD)<input id="a" type="number" min="0" step="any" value="100"></label><label>Platform fee % (Fiverr 20; Upwork: your contract rate)<input id="p" type="number" min="0" step="any" value="20"></label><label>Withdrawal fee (USD)<input id="w" type="number" min="0" step="any" value="0"></label><output id="o"></output></main><script>const n=e=>Math.max(0,+e.value||0);function c(){const k=1-Math.min(n(p),99)/100,v=n(a);o.textContent="You keep: $"+Math.max(0,v*k-n(w)).toFixed(2)+"\nCharge $"+((v+n(w))/k).toFixed(2)+" to keep $"+v.toFixed(2)}document.querySelector("main").addEventListener("input",c);c()</script><section class="card"><h2>Platform fees</h2><p>Fiverr keeps 20% of each order. Upwork sets a freelancer fee of 0% to 15% per contract, so enter the rate shown on your offer.</p><p>To keep $100 at a 20% fee, charge $125, not $120.</p></section><div class="pf-box" id="tools"><h2>More free tools</h2><div class="pf-grid"><a href="overdue-invoice-reminder.html">Get Paid<small>Chase late invoices</small></a><a href="index.html">Fee Calculator<small>Compare PayPal, Stripe and Wise</small></a><a href="stripe-fee-calculator.html">Stripe Fees<small>US, UK, Canada, Europe</small></a><a href="client-quote-builder.html">Quote Builder<small>Price plus client message</small></a><a href="invoice-generator.html">Invoice Generator<small>Print or save as PDF</small></a><a href="freelance-rate-calculator.html">Hourly Rate<small>What to charge</small></a><a href="refund-fee-calculator.html">Refund Loss<small>Cost of a refund</small></a><a href="late-payment-interest-calculator.html">Late Payment<small>Interest on overdue invoices</small></a><a href="vat-gst-calculator.html">VAT / GST<small>Add or remove tax</small></a><a href="paypal-transfer-fee-calculator.html">PayPal Transfer<small>Transfer fees</small></a></div></div><div class="pf-box pf"><h2>Get fee updates</h2><p>Leave your email for payment fee changes and new tools. <a href="privacy-policy.html">Privacy Policy</a></p><form action="https://formspree.io/f/mrpkydza" method="POST"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" name="page" value="fiverr-upwork-fee-calculator.html"><button>Subscribe</button></form></div><footer class="pf-foot"><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a><a href="paypal-invoice-fee.html">Invoice Fee Guide</a><a href="ebay-paypal-fee-calculator.html">eBay Fees</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><br>&copy; 2026 Payment Fee Hub</footer></div></body></html>

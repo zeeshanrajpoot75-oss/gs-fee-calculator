@@ -7,7 +7,7 @@
   <meta name="description" content="Estimate seller payouts, compare PayPal and marketplace fee impact, and calculate reverse pricing for eBay and online resellers.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://paymentfeehub.com/ebay-paypal-fee-calculator.html">
-  <link rel="icon" type="image/png" href="logo.png">
+  
   <style>
     :root {
       --bg-top: #e8f1fb;
@@ -86,26 +86,17 @@
       font-size: 0.86rem;
       color: var(--muted);
     }
-  </style>
-</head>
-<body>
+  label{display:block;font-weight:700}input{width:100%;padding:10px}output{display:block;font-weight:700;white-space:pre-wrap;margin-top:12px}
+</style>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><meta property="og:title" content="eBay &amp; PayPal Fee Calculator Guide - Payment Fee Hub"><meta property="og:description" content="Estimate seller payouts, compare PayPal and marketplace fee impact, and calculate reverse pricing for eBay and online resellers."><meta property="og:url" content="https://paymentfeehub.com/ebay-paypal-fee-calculator.html"></head>
+<body class="pf"><div class="pf-head"><a href="index.html"><img src="logo.svg" alt="">Payment Fee Hub</a><nav><a href="index.html">Calculator</a><a href="stripe-fee-calculator.html">Stripe</a><a href="invoice-generator.html">Invoice</a><a href="overdue-invoice-reminder.html">Get Paid</a><a href="#tools">All tools</a><a href="contact.html">Contact</a></nav></div>
   <div class="wrap">
     <header class="hero">
       <h1>eBay &amp; PayPal Seller Fee Guide</h1>
       <p>Model net payouts, shipping/tax impact, and reverse listing prices before you list an item.</p>
     </header>
 
-    <nav class="top-nav" aria-label="Primary Navigation">
-      <a href="index.html">Calculator</a> |
-      <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
-      <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
-      <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
-      <a href="ebay-paypal-fee-calculator.html">eBay Fee Guide</a> |
-      <a href="about.html">About</a> |
-      <a href="contact.html">Contact</a> |
-      <a href="privacy-policy.html">Privacy Policy</a> |
-      <a href="terms.html">Terms</a>
-    </nav>
+    
 
     <main class="card">
       <h2>Why Sellers Track Both Marketplace &amp; Payment Costs</h2>
@@ -114,7 +105,7 @@
       <a href="index.html" class="cta-btn">Test Payouts in Calculator</a>
     </main>
 
-    <section class="card">
+    <div class="card"><label for="a">Sale total incl. shipping (USD)</label><input id="a" type="number" min="0" step="any" value="100"><label for="p">eBay final value fee % (check your category)</label><input id="p" type="number" min="0" step="any" value="13.6"><label for="x">Per-order fee (USD)</label><input id="x" type="number" min="0" step="any" value="0.4"><label for="k">Item + shipping cost (USD)</label><input id="k" type="number" min="0" step="any" value="0"><output id="o"></output></div><script>const v=k=>Math.max(0,+document.getElementById(k).value||0),f=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});function c(){const e=v("a")*v("p")/100+v("x");o.textContent="eBay fees: $"+f(e)+"\nProfit: $"+f(v("a")-e-v("k"))}document.getElementById("o").parentNode.addEventListener("input",c);c()</script><section class="card">
       <h2>Sample Seller Scenarios (Planning Estimates)</h2>
       <table>
         <thead>
@@ -164,19 +155,7 @@
       <p><strong>3. Use Reverse Mode for custom quotes:</strong> When a buyer asks for an exact net payout on an invoice, calculate the gross total first in <a href="index.html">Payment Fee Hub</a>.</p>
     </section>
 
-    <footer>
-      <p>&copy; 2026 Payment Fee Hub</p>
-      <p>
-        <a href="index.html">Calculator</a> |
-        <a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a> |
-        <a href="paypal-transfer-fee-calculator.html">Transfer Fee</a> |
-        <a href="paypal-invoice-fee.html">PayPal Invoice Guide</a> |
-        <a href="about.html">About</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy-policy.html">Privacy Policy</a> |
-        <a href="terms.html">Terms</a>
-      </p>
-    </footer>
+    <div class="pf-box" id="tools"><h2>More free tools</h2><div class="pf-grid"><a href="overdue-invoice-reminder.html">Get Paid<small>Chase late invoices</small></a><a href="index.html">Fee Calculator<small>Compare PayPal, Stripe and Wise</small></a><a href="stripe-fee-calculator.html">Stripe Fees<small>US, UK, Canada, Europe</small></a><a href="fiverr-upwork-fee-calculator.html">Fiverr &amp; Upwork<small>Your take-home pay</small></a><a href="client-quote-builder.html">Quote Builder<small>Price plus client message</small></a><a href="invoice-generator.html">Invoice Generator<small>Print or save as PDF</small></a><a href="freelance-rate-calculator.html">Hourly Rate<small>What to charge</small></a><a href="refund-fee-calculator.html">Refund Loss<small>Cost of a refund</small></a><a href="late-payment-interest-calculator.html">Late Payment<small>Interest on overdue invoices</small></a><a href="vat-gst-calculator.html">VAT / GST<small>Add or remove tax</small></a><a href="paypal-transfer-fee-calculator.html">PayPal Transfer<small>Transfer fees</small></a></div></div><div class="pf-box pf"><h2>Get fee updates</h2><p>Leave your email for payment fee changes and new tools. <a href="privacy-policy.html">Privacy Policy</a></p><form action="https://formspree.io/f/mrpkydza" method="POST"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" name="page" value="ebay-paypal-fee-calculator.html"><button>Subscribe</button></form></div><footer class="pf-foot"><a href="paypal-goods-and-services-fee.html">PayPal G&amp;S Guide</a><a href="paypal-invoice-fee.html">Invoice Fee Guide</a><a href="ebay-paypal-fee-calculator.html">eBay Fees</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><br>&copy; 2026 Payment Fee Hub</footer>
   </div>
 </body>
 </html>
